@@ -1,0 +1,197 @@
+
+/* ==============================
+   TORQUEX VEHICLE FINDER
+============================== */
+
+.vehicle-finder {
+    background-color: var(--background);
+    padding: 50px 7%;
+}
+
+.finder-container {
+    background-color: var(--surface);
+    border: 1px solid #333;
+    border-top: 3px solid var(--primary);
+    padding: 35px;
+}
+
+/* Heading */
+
+.finder-heading {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.finder-icon {
+    font-size: 50px;
+    color: var(--primary);
+}
+
+.finder-label {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.finder-heading h2 {
+    font-family: 'Rajdhani', Arial, sans-serif;
+    font-size: 42px;
+    line-height: 1.1;
+    margin: 8px 0;
+}
+
+.finder-heading p {
+    color: var(--silver);
+    font-size: 14px;
+}
+
+/* Form Layout */
+
+.finder-fields {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) 1.1fr;
+    align-items: end;
+    gap: 18px;
+}
+
+.finder-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.finder-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--silver);
+    text-transform: uppercase;
+}
+
+/* Dropdown Menus */
+
+.finder-field select {
+    width: 100%;
+    height: 52px;
+    background-color: #101013;
+    border: 1px solid #444;
+    color: white;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.finder-field select:hover {
+    border-color: var(--primary);
+}
+
+.finder-field select:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.finder-field select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Find My Parts Button */
+
+.finder-button {
+    height: 52px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 0 15px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.finder-button i {
+    margin-right: 8px;
+}
+
+.finder-button:hover {
+    background-color: #b3151b;
+    box-shadow: 0 5px 20px rgba(227, 27, 35, 0.3);
+}
+
+/* Vehicle Selection Message */
+
+#finder-message {
+    color: var(--white);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#finder-message:not(:empty) {
+    margin-top: 18px;
+}
+
+/* Footer Text */
+
+.finder-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--silver);
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+.finder-footer i {
+    color: var(--primary);
+}
+
+/* Tablet Layout */
+
+@media screen and (max-width: 900px) {
+
+    .finder-fields {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* Mobile Layout */
+
+@media screen and (max-width: 480px) {
+
+    .vehicle-finder {
+        padding: 30px 5%;
+    }
+
+    .finder-container {
+        padding: 22px;
+    }
+
+    .finder-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .finder-heading {
+        gap: 15px;
+    }
+
+    .finder-heading h2 {
+        font-size: 28px;
+    }
+
+    .finder-icon {
+        font-size: 32px;
+    }
+
+    .finder-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+}

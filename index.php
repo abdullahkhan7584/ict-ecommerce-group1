@@ -9,6 +9,9 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/vehicle-finder.css">
+    <link rel="stylesheet" href="css/categories.css">
+    <link rel="stylesheet" href="css/products.css">
 
     <!-- Google Fonts -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
@@ -161,10 +164,18 @@
 
         </section>
 
+        <?php include 'includes/vehicle-finder.php'; ?>
+
+        <?php include 'includes/categories.php'; ?>
+
+        <?php include 'includes/featured-products.php'; ?>
+
     </main>
 
     <script src="js/main.js"></script>
     <script src="js/slider.js"></script>
+    <script src="js/vehicle-finder.js"></script>
+    <script src="js/products.js"></script>
 
 </body>
 </html>
