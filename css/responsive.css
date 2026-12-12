@@ -1,0 +1,96 @@
+
+/* Responsive Hero Slider */
+
+@media screen and (max-width: 768px) {
+
+    .hero-slider {
+        height: 75vh;
+        min-height: 550px;
+    }
+
+    .hero-slide {
+        padding: 50px 6%;
+        background-position: 65% center;
+    }
+
+    .hero-content h1,
+    .hero-content h2 {
+        font-size: 60px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+        max-width: 400px;
+    }
+
+    .hero-label {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .slide-counter {
+        font-size: 35px;
+    }
+
+    .slider-controls {
+        bottom: 25px;
+    }
+
+    .slider-dots {
+        bottom: 40px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .hero-slider {
+        min-height: 580px;
+    }
+
+    .hero-content h1,
+    .hero-content h2 {
+        font-size: 43px;
+        letter-spacing: -1px;
+    }
+
+    .hero-slide::before {
+        background: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.85),
+            rgba(0, 0, 0, 0.45)
+        );
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 14px 20px;
+        font-size: 11px;
+    }
+
+    .slide-counter {
+        font-size: 28px;
+    }
+
+    .total-slides {
+        font-size: 16px;
+    }
+
+    .slider-controls button {
+        width: 34px;
+        height: 34px;
+        font-size: 13px;
+    }
+
+    .dot {
+        width: 15px;
+    }
+
+    .dot.active {
+        width: 30px;
+    }
+}
