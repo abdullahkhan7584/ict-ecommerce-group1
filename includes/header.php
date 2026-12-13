@@ -18,6 +18,14 @@
         <a href="about.php">About Us</a>
         <a href="blog.php">Blog</a>
         <a href="contact.php">Contact</a>
+        <a href="maintenance.php"
+        class="<?= basename($_SERVER['PHP_SELF']) === 'maintenance.php' ? 'nav-active' : '' ?>">
+
+            <i class="fas fa-wrench"></i>
+             Smart Garage
+
+</a>
+</a>
     </nav>
 
     <div class="header-actions">

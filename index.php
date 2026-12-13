@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/vehicle-finder.css">
     <link rel="stylesheet" href="css/categories.css">
     <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/smart-garage.css">
 
     <!-- Google Fonts -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
@@ -169,6 +170,8 @@
         <?php include 'includes/categories.php'; ?>
 
         <?php include 'includes/featured-products.php'; ?>
+        
+        <?php include 'includes/smart-garage.php'; ?>
 
     </main>
 
@@ -176,6 +179,7 @@
     <script src="js/slider.js"></script>
     <script src="js/vehicle-finder.js"></script>
     <script src="js/products.js"></script>
+    
 
 </body>
 </html>

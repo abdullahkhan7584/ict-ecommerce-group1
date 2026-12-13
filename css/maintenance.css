@@ -1,0 +1,767 @@
+
+/* ==================================
+   TORQUEX MAINTENANCE CALCULATOR
+================================== */
+
+.maintenance-page {
+    background: #0b0b0d;
+    color: #ffffff;
+    min-height: 100vh;
+    padding: 40px 5% 80px;
+    font-family: 'Inter', sans-serif;
+}
+
+.maintenance-page * {
+    box-sizing: border-box;
+}
+
+/* Page heading */
+
+.maintenance-hero {
+    max-width: 1400px;
+    margin: 0 auto 40px;
+    padding: 40px;
+    background: linear-gradient(120deg, #19191d, #210e10);
+    border: 1px solid #303035;
+    border-radius: 12px;
+}
+
+.maintenance-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #a1a1aa;
+    margin-bottom: 25px;
+}
+
+.maintenance-breadcrumb a {
+    color: #a1a1aa;
+    text-decoration: none;
+}
+
+.maintenance-breadcrumb a:hover {
+    color: #e31b23;
+}
+
+.maintenance-breadcrumb i {
+    font-size: 10px;
+}
+
+.maintenance-label {
+    color: #e31b23;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.maintenance-hero h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(32px, 5vw, 60px);
+    line-height: 1.1;
+    margin: 15px 0;
+    font-weight: 700;
+}
+
+.maintenance-hero h1 span {
+    color: #e31b23;
+}
+
+.maintenance-hero p {
+    color: #a1a1aa;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+/* Main calculator layout */
+
+.maintenance-layout {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.maintenance-panel,
+.maintenance-summary,
+.recommendation-panel,
+.maintenance-history {
+    background: #141417;
+    border: 1px solid #303035;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.maintenance-panel h2,
+.maintenance-summary h2,
+.recommendation-panel h2,
+.maintenance-history h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.maintenance-page h2 i {
+    color: #e31b23;
+    margin-right: 8px;
+}
+
+/* Saved vehicle notification */
+
+.saved-vehicle-message {
+    background: #202025;
+    border-left: 3px solid #e31b23;
+    padding: 14px;
+    color: #b5b5bd;
+    font-size: 13px;
+    border-radius: 4px;
+    margin-bottom: 25px;
+}
+
+/* Vehicle information fields */
+
+.maintenance-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.maintenance-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.maintenance-field label {
+    color: #dddddd;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.maintenance-field input,
+.maintenance-field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: #202025;
+    color: #ffffff;
+    border: 1px solid #38383e;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    color-scheme: dark;
+    transition: 0.2s ease;
+}
+
+.maintenance-field input:focus,
+.maintenance-field select:focus {
+    border-color: #e31b23;
+    box-shadow: 0 0 0 3px rgba(227, 27, 35, 0.1);
+}
+
+.maintenance-field select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.maintenance-field input::placeholder {
+    color: #71717a;
+}
+
+/* Maintenance service cards */
+
+.services-heading {
+    margin-top: 35px;
+}
+
+.service-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.service-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #1c1c20;
+    border: 1px solid #303035;
+    border-radius: 8px;
+    padding: 18px 15px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.service-option:hover {
+    border-color: #e31b23;
+    background: #242428;
+}
+
+.service-option:has(input:checked) {
+    border-color: #e31b23;
+    background: rgba(227, 27, 35, 0.08);
+}
+
+.service-checkbox {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: #e31b23;
+    cursor: pointer;
+}
+
+.service-icon {
+    color: #e31b23;
+    font-size: 22px;
+    width: 28px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.service-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.service-info h4 {
+    color: #ffffff;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.service-info span {
+    color: #a1a1aa;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.service-price {
+    color: #ffffff;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* Calculate and reset buttons */
+
+.maintenance-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.calculate-btn,
+.reset-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 16px 20px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.calculate-btn {
+    flex: 1;
+    background: #e31b23;
+    color: #ffffff;
+}
+
+.calculate-btn:hover {
+    background: #bd141b;
+    box-shadow: 0 5px 20px rgba(227, 27, 35, 0.25);
+}
+
+.reset-btn {
+    background: #25252a;
+    border: 1px solid #404045;
+    color: #ffffff;
+}
+
+.reset-btn:hover {
+    background: #38383e;
+}
+
+.maintenance-error {
+    color: #ff646b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+/* Maintenance estimate panel */
+
+.maintenance-summary {
+    position: sticky;
+    top: 120px;
+}
+
+.estimate-vehicle {
+    background: #202025;
+    border: 1px solid #303035;
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.estimate-vehicle > i {
+    color: #e31b23;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.estimate-vehicle h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.estimate-vehicle p {
+    color: #a1a1aa;
+    font-size: 13px;
+}
+
+.estimate-services {
+    padding-bottom: 20px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #303035;
+}
+
+.estimate-services p {
+    color: #a1a1aa;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.estimate-service-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    font-size: 13px;
+    border-bottom: 1px solid #29292e;
+}
+
+.estimate-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    font-size: 14px;
+}
+
+.estimate-row span {
+    color: #a1a1aa;
+}
+
+/* Grand total */
+
+.estimate-total {
+    background: linear-gradient(135deg, #251215, #19191d);
+    border: 1px solid #652126;
+    border-radius: 8px;
+    padding: 25px 15px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.estimate-total span {
+    font-size: 12px;
+    color: #a1a1aa;
+    letter-spacing: 1px;
+}
+
+.estimate-total h2 {
+    color: #e31b23;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 42px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.estimate-total small {
+    color: #a1a1aa;
+    font-size: 12px;
+}
+
+/* Save and print buttons */
+
+.estimate-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.estimate-buttons button {
+    background: #202025;
+    border: 1px solid #38383e;
+    color: #ffffff;
+    padding: 14px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.estimate-buttons button:hover:not(:disabled) {
+    border-color: #e31b23;
+    color: #e31b23;
+}
+
+.estimate-buttons button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.estimate-disclaimer {
+    color: #8b8b95;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+/* Recommendations and history */
+
+.recommendation-panel,
+.maintenance-history {
+    max-width: 1400px;
+    margin: 25px auto 0;
+}
+
+.recommendation-panel p,
+.maintenance-history p {
+    color: #a1a1aa;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.recommendation-item,
+.history-item {
+    background: #202025;
+    border: 1px solid #303035;
+    border-radius: 6px;
+    padding: 18px;
+    margin-top: 12px;
+}
+
+.recommendation-item h4,
+.history-item h4 {
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.recommendation-item i {
+    color: #e31b23;
+    margin-right: 8px;
+}
+
+/* Tablet responsiveness */
+
+@media (max-width: 992px) {
+
+    .maintenance-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .maintenance-summary {
+        position: static;
+    }
+
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 576px) {
+
+    .maintenance-page {
+        padding: 25px 4% 50px;
+    }
+
+    .maintenance-hero,
+    .maintenance-panel,
+    .maintenance-summary,
+    .recommendation-panel,
+    .maintenance-history {
+        padding: 20px;
+    }
+
+    .maintenance-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .service-option {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 14px 10px;
+    }
+
+    .service-price {
+        font-size: 12px;
+        margin-left: auto;
+    }
+
+    .maintenance-actions {
+        flex-direction: column;
+    }
+
+    .estimate-total h2 {
+        font-size: 34px;
+    }
+
+}
+
+/* Printable maintenance estimate */
+
+@media print {
+
+    body {
+        background: white !important;
+    }
+
+    body > :not(.maintenance-page) {
+        display: none !important;
+    }
+
+    .maintenance-page {
+        background: white !important;
+        color: black !important;
+        padding: 0;
+    }
+
+    .maintenance-hero,
+    .maintenance-panel,
+    .recommendation-panel,
+    .maintenance-history,
+    .estimate-buttons {
+        display: none !important;
+    }
+
+    .maintenance-layout {
+        display: block;
+    }
+
+    .maintenance-summary {
+        position: static;
+        background: white !important;
+        border: 1px solid #cccccc;
+    }
+
+    .maintenance-summary * {
+        color: black !important;
+        background: transparent !important;
+    }
+
+}
+
+/* Maintenance history delete button */
+
+.history-delete-btn {
+    display: block;
+    margin-top: 15px;
+    padding: 9px 15px;
+    background: transparent;
+    border: 1px solid #e31b23;
+    color: #e31b23;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.history-delete-btn:hover {
+    background: #e31b23;
+    color: #ffffff;
+}
+
+
+/* ==================================
+   SMART GARAGE RECOMMENDED PRODUCTS
+================================== */
+
+.garage-products-panel {
+    max-width: 1400px;
+    margin: 25px auto 0;
+    padding: 30px;
+    background: #141417;
+    border: 1px solid #303035;
+    border-radius: 12px;
+}
+
+.garage-products-label {
+    color: #e31b23;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.garage-products-heading h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.garage-products-heading p {
+    color: #a1a1aa;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.garage-products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.garage-product-card {
+    background: #1c1c20;
+    border: 1px solid #303035;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.garage-product-card:hover {
+    transform: translateY(-5px);
+    border-color: #e31b23;
+}
+
+.garage-product-image {
+    height: 200px;
+    background: #25252a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.garage-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.garage-product-image i {
+    color: #e31b23;
+    font-size: 45px;
+}
+
+.garage-product-info {
+    padding: 20px;
+}
+
+.garage-product-category {
+    color: #e31b23;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.garage-product-info h3 {
+    color: #ffffff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.garage-product-price {
+    color: #e31b23;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.garage-add-cart {
+    width: 100%;
+    padding: 13px;
+    background: #e31b23;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.garage-add-cart:hover {
+    background: #bd141b;
+}
+
+.garage-add-cart:disabled {
+    cursor: default;
+}
+
+.garage-empty-message {
+    grid-column: 1 / -1;
+    padding: 25px;
+    background: #202025;
+    color: #a1a1aa;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.garage-cart-message {
+    color: #28a745;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.garage-products-disclaimer {
+    color: #a1a1aa;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+@media (max-width: 992px) {
+
+    .garage-products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .garage-products-panel {
+        padding: 20px;
+    }
+
+    .garage-products-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media print {
+
+    .garage-products-panel {
+        display: none !important;
+    }
+
+}
+/* Consistent bottom panel alignment */
+
+.recommendation-panel,
+.garage-products-panel,
+.maintenance-history {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    margin: 25px 0 0;
+}
+
+@media print {
+    .recommendation-panel,
+    .garage-products-panel,
+    .maintenance-history {
+        display: none !important;
+    }
+}

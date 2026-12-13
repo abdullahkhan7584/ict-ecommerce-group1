@@ -1,0 +1,253 @@
+
+/* ==============================
+   TORQUEX SMART GARAGE
+============================== */
+
+.smart-garage {
+    padding: 80px 5%;
+    background: #0b0b0d;
+}
+
+.garage-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    background: #141417;
+    border: 1px solid #29292e;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Garage content */
+
+.garage-content {
+    padding: 55px 45px;
+}
+
+.garage-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #e31b23;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.garage-content h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.garage-content h2 span {
+    display: block;
+    color: #e31b23;
+}
+
+.garage-description {
+    color: #a1a1aa;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* Feature cards */
+
+.garage-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.garage-feature {
+    padding: 20px 12px;
+    background: #1c1c20;
+    border: 1px solid #303035;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.garage-feature:hover {
+    border-color: #e31b23;
+    transform: translateY(-5px);
+}
+
+.garage-feature i {
+    color: #e31b23;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.garage-feature h4 {
+    color: #ffffff;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.garage-feature p {
+    color: #a1a1aa;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Garage button */
+
+.garage-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 16px 25px;
+    background: #e31b23;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: 0.3s ease;
+}
+
+.garage-btn:hover {
+    background: #bd141b;
+    box-shadow: 0 5px 25px rgba(227, 27, 35, 0.3);
+}
+
+.garage-btn i {
+    transition: 0.3s ease;
+}
+
+.garage-btn:hover i {
+    transform: translateX(5px);
+}
+
+.garage-note {
+    margin-top: 18px;
+    color: #a1a1aa;
+    font-size: 12px;
+}
+
+.garage-note i {
+    color: #28a745;
+    margin-right: 5px;
+}
+
+/* Garage image */
+
+.garage-visual {
+    position: relative;
+    min-height: 450px;
+    overflow: hidden;
+    background: #202025;
+}
+
+.garage-image {
+    position: absolute;
+    inset: 0;
+    background-image: url('../assets/images/garage/workshop.jpg');
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s ease;
+}
+
+.garage-visual:hover .garage-image {
+    transform: scale(1.05);
+}
+
+.garage-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.9),
+        transparent 70%
+    );
+}
+
+.garage-visual-label {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: rgba(15, 15, 18, 0.8);
+    backdrop-filter: blur(10px);
+    border-left: 3px solid #e31b23;
+    border-radius: 5px;
+}
+
+.garage-visual-label i {
+    color: #e31b23;
+    font-size: 30px;
+}
+
+.garage-visual-label h3 {
+    font-family: 'Rajdhani', sans-serif;
+    color: #ffffff;
+    font-size: 22px;
+}
+
+.garage-visual-label p {
+    color: #a1a1aa;
+    font-size: 13px;
+}
+
+/* Responsive design */
+
+@media (max-width: 992px) {
+
+    .garage-container {
+        grid-template-columns: 1fr;
+    }
+
+    .garage-visual {
+        min-height: 350px;
+    }
+
+    .garage-content {
+        padding: 40px 30px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .smart-garage {
+        padding: 40px 4%;
+    }
+
+    .garage-content {
+        padding: 30px 20px;
+    }
+
+    .garage-features {
+        grid-template-columns: 1fr;
+    }
+
+    .garage-btn {
+        width: 100%;
+        box-sizing: border-box;
+        font-size: 12px;
+    }
+
+    .garage-visual {
+        min-height: 280px;
+    }
+
+    .garage-visual-label {
+        bottom: 15px;
+        left: 15px;
+        right: 15px;
+        padding: 15px;
+    }
+
+}

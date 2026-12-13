@@ -431,3 +431,12 @@ button {
         animation: none;
     }
 }
+/* Active navigation link */
+
+a.nav-active {
+    color: #e31b23 !important;
+}
+
+a.nav-active i {
+    color: #e31b23;
+}
