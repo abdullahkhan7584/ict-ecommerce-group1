@@ -13,6 +13,11 @@
     <link rel="stylesheet" href="css/categories.css">
     <link rel="stylesheet" href="css/products.css">
     <link rel="stylesheet" href="css/smart-garage.css">
+    <link rel="stylesheet" href="css/promotions.css">
+    <link rel="stylesheet" href="css/why-choose.css">
+    <link rel="stylesheet" href="css/blog.css">
+    <link rel="stylesheet" href="css/newsletter.css">
+    <link rel="stylesheet" href="css/footer.css">
 
     <!-- Google Fonts -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
@@ -173,13 +178,24 @@
         
         <?php include 'includes/smart-garage.php'; ?>
 
+        <?php include 'includes/promotions.php'; ?>
+
+        <?php include 'includes/why-choose.php'; ?>
+
+        <?php include 'includes/blog.php'; ?>
+
+        <?php include 'includes/newsletter.php'; ?>
+
+        <?php include __DIR__ . '/includes/footer.php'; ?>
+
     </main>
 
     <script src="js/main.js"></script>
     <script src="js/slider.js"></script>
     <script src="js/vehicle-finder.js"></script>
     <script src="js/products.js"></script>
-    
+    <script src="js/newsletter.js"></script>
+    <script src="js/footer.js"></script>
 
 </body>
 </html>

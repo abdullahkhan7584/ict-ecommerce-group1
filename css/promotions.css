@@ -1,0 +1,361 @@
+
+/* =====================================
+   TORQUEX PROMOTIONAL BANNER
+====================================== */
+
+.promotions-section {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 60px 5%;
+}
+
+/* Main promotional banner */
+
+.promotions-banner {
+    position: relative;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+
+    background-color: #141417;
+    background-image:
+        url("../assets/images/promotions/performance-sale.jpg");
+
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+
+    border: 1px solid #303035;
+    border-radius: 12px;
+}
+
+/* Dark gradient overlay */
+
+.promotions-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        90deg,
+        rgba(8, 8, 10, 0.98) 0%,
+        rgba(8, 8, 10, 0.90) 30%,
+        rgba(8, 8, 10, 0.55) 60%,
+        rgba(8, 8, 10, 0.10) 100%
+    );
+}
+
+/* Promotional content */
+
+.promotions-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    padding: 55px;
+}
+
+.promotions-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #e31b23;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+
+    margin-bottom: 20px;
+}
+
+.promotions-content h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(36px, 4vw, 60px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+.promotions-content h2 span {
+    display: block;
+    color: #e31b23;
+}
+
+/* Promotional offer */
+
+.promotions-discount {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    border-left: 4px solid #e31b23;
+    padding-left: 18px;
+    margin-bottom: 25px;
+}
+
+.promotions-discount span {
+    color: #d4d4d8;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.promotions-discount strong {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 65px;
+    line-height: 1;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.promotions-content p {
+    max-width: 470px;
+    color: #b4b4bc;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+/* Promotional buttons */
+
+.promotions-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.promotions-primary,
+.promotions-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 15px 24px;
+    border-radius: 5px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.promotions-primary {
+    background: #e31b23;
+    color: #ffffff;
+    border: 1px solid #e31b23;
+}
+
+.promotions-primary:hover {
+    background: #b9141b;
+    border-color: #b9141b;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 25px rgba(227, 27, 35, 0.3);
+}
+
+.promotions-secondary {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #777777;
+}
+
+.promotions-secondary:hover {
+    border-color: #e31b23;
+    color: #e31b23;
+    transform: translateY(-3px);
+}
+
+.promotions-buttons a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/* Decorative watermark */
+
+.promotions-watermark {
+    position: absolute;
+    right: 25px;
+    bottom: -25px;
+    z-index: 1;
+
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(60px, 10vw, 150px);
+    font-weight: 700;
+    letter-spacing: 5px;
+
+    color: rgba(255, 255, 255, 0.07);
+    pointer-events: none;
+    user-select: none;
+}
+
+.promotions-watermark span {
+    color: rgba(227, 27, 35, 0.15);
+}
+
+/* Promotional benefits */
+
+.promotions-benefits {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    background: #141417;
+    border: 1px solid #303035;
+    border-radius: 8px;
+
+    margin-top: 20px;
+    padding: 25px 0;
+}
+
+.promotion-benefit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 15px;
+    border-right: 1px solid #303035;
+}
+
+.promotion-benefit:last-child {
+    border-right: none;
+}
+
+.promotion-benefit i {
+    color: #e31b23;
+    font-size: 28px;
+}
+
+.promotion-benefit h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.promotion-benefit p {
+    color: #a1a1aa;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Tablet responsive design */
+
+@media (max-width: 992px) {
+
+    .promotions-section {
+        padding: 40px 4%;
+    }
+
+    .promotions-content {
+        padding: 40px;
+    }
+
+    .promotions-banner {
+        min-height: 450px;
+    }
+
+    .promotions-benefits {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 15px;
+    }
+
+    .promotion-benefit:nth-child(2) {
+        border-right: none;
+    }
+
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 576px) {
+
+    .promotions-section {
+        padding: 30px 4%;
+    }
+
+    .promotions-banner {
+        min-height: 500px;
+        background-position: center;
+    }
+
+    .promotions-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(8, 8, 10, 0.95),
+            rgba(8, 8, 10, 0.65)
+        );
+    }
+
+    .promotions-content {
+        padding: 25px;
+    }
+
+    .promotions-label {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .promotions-content h2 {
+        font-size: 36px;
+    }
+
+    .promotions-discount strong {
+        font-size: 55px;
+    }
+
+    .promotions-content p {
+        font-size: 13px;
+    }
+
+    .promotions-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .promotions-watermark {
+        display: none;
+    }
+
+    .promotions-benefits {
+        padding: 15px;
+    }
+
+    .promotion-benefit {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        padding: 10px;
+        border: none;
+    }
+
+    .promotion-benefit h4 {
+        font-size: 16px;
+    }
+
+    .promotion-benefit p {
+        font-size: 11px;
+    }
+
+}
+
+/* Reduce animation when requested */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .promotions-primary,
+    .promotions-secondary {
+        transition: none;
+    }
+
+    .promotions-primary:hover,
+    .promotions-secondary:hover {
+        transform: none;
+    }
+
+}

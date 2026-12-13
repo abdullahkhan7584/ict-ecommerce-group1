@@ -36,6 +36,7 @@ $services = [
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/maintenance.css">
+    <link rel="stylesheet" href="css/footer.css">
 
     <!-- Font Awesome -->
 
@@ -596,9 +597,9 @@ $services = [
 
         <!-- END OF SAVED ESTIMATES -->
 
-
+        
     </main>
-
+                            <?php include __DIR__ . '/includes/footer.php'; ?>
     <!-- END OF MAIN PAGE -->
 
 
@@ -611,6 +612,8 @@ $services = [
     <script src="js/products.js"></script>
 
     <script src="js/maintenance.js"></script>
+
+    <script src="js/footer.js"></script>
 
 </body>
 

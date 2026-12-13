@@ -1,0 +1,246 @@
+
+/* =====================================
+   WHY CHOOSE TORQUEX
+====================================== */
+
+.why-choose-section {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 60px 5%;
+}
+
+/* Section heading */
+
+.why-choose-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.why-choose-label {
+    display: inline-block;
+    color: #e31b23;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.why-choose-heading h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.why-choose-heading h2 span {
+    color: #e31b23;
+}
+
+.why-choose-heading p {
+    color: #a1a1aa;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Advantage grid */
+
+.why-choose-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* Individual cards */
+
+.advantage-card {
+    position: relative;
+    overflow: hidden;
+
+    background: #141417;
+    border: 1px solid #303035;
+    border-radius: 10px;
+
+    padding: 30px;
+    min-height: 240px;
+
+    transition: 0.3s ease;
+}
+
+.advantage-card:hover {
+    transform: translateY(-7px);
+    border-color: #e31b23;
+
+    background: linear-gradient(
+        145deg,
+        #1c171a,
+        #141417
+    );
+
+    box-shadow: 0 10px 35px rgba(227, 27, 35, 0.08);
+}
+
+/* Icon and number */
+
+.advantage-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.advantage-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(227, 27, 35, 0.10);
+    border: 1px solid rgba(227, 27, 35, 0.20);
+    border-radius: 10px;
+
+    transition: 0.3s ease;
+}
+
+.advantage-icon i {
+    color: #e31b23;
+    font-size: 27px;
+    transition: 0.3s ease;
+}
+
+.advantage-card:hover .advantage-icon {
+    background: #e31b23;
+    border-color: #e31b23;
+}
+
+.advantage-card:hover .advantage-icon i {
+    color: #ffffff;
+}
+
+.advantage-number {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: #35353b;
+
+    transition: 0.3s ease;
+}
+
+.advantage-card:hover .advantage-number {
+    color: rgba(227, 27, 35, 0.35);
+}
+
+/* Card text */
+
+.advantage-card h3 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.advantage-card p {
+    color: #a1a1aa;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* Animated bottom border */
+
+.advantage-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 0;
+    height: 3px;
+
+    background: #e31b23;
+    transition: width 0.4s ease;
+}
+
+.advantage-card:hover .advantage-line {
+    width: 100%;
+}
+
+/* Tablet layout */
+
+@media (max-width: 992px) {
+
+    .why-choose-section {
+        padding: 40px 4%;
+    }
+
+    .why-choose-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .advantage-card {
+        padding: 25px;
+    }
+
+}
+
+/* Mobile layout */
+
+@media (max-width: 576px) {
+
+    .why-choose-section {
+        padding: 30px 4%;
+    }
+
+    .why-choose-heading {
+        margin-bottom: 30px;
+    }
+
+    .why-choose-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .advantage-card {
+        min-height: auto;
+        padding: 25px;
+    }
+
+    .advantage-card h3 {
+        font-size: 23px;
+    }
+
+    .advantage-card p {
+        font-size: 13px;
+    }
+
+    .advantage-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .advantage-number {
+        font-size: 40px;
+    }
+
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .advantage-card,
+    .advantage-icon,
+    .advantage-icon i,
+    .advantage-number,
+    .advantage-line {
+        transition: none;
+    }
+
+    .advantage-card:hover {
+        transform: none;
+    }
+
+}

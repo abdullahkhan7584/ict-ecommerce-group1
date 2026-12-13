@@ -1,8 +1,7 @@
 
 <!-- Shop by Category -->
 
-<section class="categories-section">
-
+<section class="categories-section" id="categories">
     <div class="categories-heading">
 
         <span class="section-label">

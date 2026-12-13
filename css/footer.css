@@ -1,0 +1,488 @@
+
+/* =====================================
+   TORQUEX PROFESSIONAL FOOTER
+====================================== */
+
+.torquex-footer {
+    background: #09090b;
+    border-top: 1px solid #303035;
+    margin-top: 50px;
+}
+
+/* Top support banner */
+
+.footer-support-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    padding: 28px 5%;
+
+    background: linear-gradient(
+        110deg,
+        #e31b23,
+        #a90f16
+    );
+}
+
+.footer-support-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-support-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+}
+
+.footer-support-icon i {
+    color: #ffffff;
+    font-size: 26px;
+}
+
+.footer-support-content h3 {
+    font-family: 'Rajdhani', sans-serif;
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.footer-support-content p {
+    color: #ffe2e2;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.footer-support-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 15px 22px;
+
+    background: #ffffff;
+    border: 1px solid #ffffff;
+    border-radius: 5px;
+
+    color: #b9141b;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: 0.3s ease;
+}
+
+.footer-support-btn:hover {
+    background: #141417;
+    border-color: #141417;
+    color: #ffffff;
+}
+
+/* Main footer layout */
+
+.footer-main {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 65px 5% 0;
+}
+
+.footer-grid {
+    display: grid;
+
+    grid-template-columns:
+        1.4fr 1fr 1fr 1fr;
+
+    gap: 40px;
+}
+
+/* Brand information */
+
+.footer-logo {
+    display: inline-block;
+
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 45px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    color: #ffffff;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.footer-logo span {
+    color: #e31b23;
+}
+
+.footer-tagline {
+    display: block;
+
+    color: #e31b23;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.footer-brand p {
+    max-width: 340px;
+    color: #a1a1aa;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.footer-location,
+.footer-brand-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #a1a1aa;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.footer-location i,
+.footer-brand-note i {
+    color: #e31b23;
+}
+
+/* Footer columns */
+
+.footer-column h3 {
+    position: relative;
+
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.footer-column h3::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 35px;
+    height: 2px;
+    background: #e31b23;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column li {
+    margin-bottom: 15px;
+}
+
+.footer-column a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #a1a1aa;
+    font-size: 13px;
+    line-height: 1.5;
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.footer-column a::before {
+    content: "\f105";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 10px;
+    color: #e31b23;
+}
+
+.footer-column a:hover {
+    color: #ffffff;
+    transform: translateX(5px);
+}
+
+/* Trust strip */
+
+.footer-trust-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    margin-top: 45px;
+    padding: 25px 0;
+
+    border-top: 1px solid #252529;
+    border-bottom: 1px solid #252529;
+}
+
+.footer-trust-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 10px 15px;
+    border-right: 1px solid #252529;
+}
+
+.footer-trust-item:last-child {
+    border-right: none;
+}
+
+.footer-trust-item i {
+    color: #e31b23;
+    font-size: 26px;
+}
+
+.footer-trust-item h4 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.footer-trust-item p {
+    color: #888888;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Bottom copyright section */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    padding: 25px 0;
+}
+
+.footer-copyright p {
+    color: #a1a1aa;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.footer-copyright span {
+    color: #777777;
+    font-size: 11px;
+}
+
+.footer-bottom-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-bottom-links a {
+    color: #a1a1aa;
+    font-size: 12px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-bottom-links a:hover {
+    color: #e31b23;
+}
+
+/* Back to top button */
+
+.back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 900;
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e31b23;
+    border: 1px solid #e31b23;
+    border-radius: 6px;
+
+    color: #ffffff;
+    font-size: 18px;
+
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+
+    transition: 0.3s ease;
+}
+
+.back-to-top[hidden] {
+    display: none;
+}
+
+.back-to-top:hover {
+    background: #b9141b;
+    transform: translateY(-4px);
+}
+
+.back-to-top:focus-visible,
+.torquex-footer a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/* Tablet layout */
+
+@media (max-width: 992px) {
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px;
+    }
+
+    .footer-main {
+        padding: 45px 4% 0;
+    }
+
+    .footer-trust-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 20px;
+    }
+
+    .footer-trust-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .footer-support-content h3 {
+        font-size: 22px;
+    }
+
+}
+
+/* Mobile layout */
+
+@media (max-width: 576px) {
+
+    .torquex-footer {
+        margin-top: 30px;
+    }
+
+    .footer-support-banner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 25px 5%;
+    }
+
+    .footer-support-content {
+        gap: 12px;
+    }
+
+    .footer-support-content h3 {
+        font-size: 20px;
+    }
+
+    .footer-support-content p {
+        font-size: 12px;
+    }
+
+    .footer-support-btn {
+        width: 100%;
+        white-space: normal;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-column h3 {
+        font-size: 17px;
+    }
+
+    .footer-column a {
+        font-size: 12px;
+    }
+
+    .footer-trust-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        border: none;
+    }
+
+    .footer-trust-item h4 {
+        font-size: 16px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .footer-bottom-links {
+        justify-content: center;
+    }
+
+    .back-to-top {
+        width: 40px;
+        height: 40px;
+        bottom: 15px;
+        right: 15px;
+    }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .footer-column a,
+    .footer-support-btn,
+    .footer-bottom-links a,
+    .back-to-top {
+        transition: none;
+    }
+
+    .footer-column a:hover,
+    .back-to-top:hover {
+        transform: none;
+    }
+
+}
+
+/* Hide footer when printing */
+
+@media print {
+
+    .torquex-footer,
+    .back-to-top {
+        display: none !important;
+    }
+
+}
