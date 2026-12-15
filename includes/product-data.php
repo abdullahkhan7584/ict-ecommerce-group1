@@ -907,3 +907,50 @@ function getRelatedProducts($productId, $limit = 4) {
     );
 }
 
+
+// Load live product information from MySQL.
+// Keep the original catalogue for the import script.
+
+if (PHP_SAPI !== 'cli') {
+
+    require __DIR__ . '/../config/database.php';
+
+    $statement = $pdo->query("
+        SELECT
+            products.*,
+            categories.name AS category
+        FROM products
+        INNER JOIN categories
+            ON products.category_id = categories.id
+        ORDER BY products.id
+    ");
+
+    $products = $statement->fetchAll();
+
+    foreach ($products as &$product) {
+
+        $product['id'] = (int) $product['id'];
+        $product['price'] = (float) $product['price'];
+
+        $product['old_price'] =
+            $product['old_price'] !== null
+            ? (float) $product['old_price']
+            : null;
+
+        $product['stock'] = (int) $product['stock'];
+        $product['rating'] = (float) $product['rating'];
+
+        $product['specifications'] = json_decode(
+            $product['specifications'] ?? '[]',
+            true
+        ) ?? [];
+
+    }
+
+    unset($product);
+
+    $productCategories = $pdo->query("
+        SELECT name FROM categories ORDER BY id
+    ")->fetchAll(PDO::FETCH_COLUMN);
+
+}

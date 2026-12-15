@@ -37,6 +37,7 @@ $services = [
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/maintenance.css">
     <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/header.css">
 
     <!-- Font Awesome -->
 
@@ -614,6 +615,7 @@ $services = [
     <script src="js/maintenance.js"></script>
 
     <script src="js/footer.js"></script>
+    <script src="js/header.js"></script>
 
 </body>
 

@@ -1,0 +1,176 @@
+
+/* TORQUEX WISHLIST PAGE */
+
+.wishlist-page {
+    background: #0b0b0d;
+    color: white;
+    min-height: 75vh;
+    padding: 40px 5% 70px;
+}
+
+.wishlist-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.wishlist-breadcrumb a {
+    color: #aaa;
+    text-decoration: none;
+}
+
+.wishlist-breadcrumb span {
+    color: #e31b23;
+}
+
+.wishlist-label {
+    color: #e31b23;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.wishlist-hero h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(38px, 5vw, 65px);
+    margin: 10px 0;
+}
+
+.wishlist-hero h1 span {
+    color: #e31b23;
+}
+
+.wishlist-hero p {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+.wishlist-content {
+    margin-top: 40px;
+}
+
+.wishlist-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: #141417;
+    border: 1px solid #303035;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+#wishlist-count {
+    color: #aaa;
+    font-size: 14px;
+}
+
+#clear-wishlist {
+    background: transparent;
+    border: 1px solid #e31b23;
+    color: #e31b23;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#clear-wishlist:hover:not(:disabled) {
+    background: #e31b23;
+    color: white;
+}
+
+#clear-wishlist:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#wishlist-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+#wishlist-grid[hidden],
+#wishlist-grid .shop-product-card[hidden],
+.wishlist-empty[hidden] {
+    display: none !important;
+}
+
+/* Empty Wishlist */
+
+.wishlist-empty {
+    text-align: center;
+    padding: 80px 20px;
+    background: #141417;
+    border: 1px solid #303035;
+    border-radius: 8px;
+}
+
+.wishlist-empty > i {
+    color: #e31b23;
+    font-size: 75px;
+    margin-bottom: 25px;
+}
+
+.wishlist-empty h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 35px;
+}
+
+.wishlist-empty p {
+    color: #aaa;
+    margin: 15px 0 30px;
+    line-height: 1.7;
+}
+
+.wishlist-empty a {
+    display: inline-block;
+    background: #e31b23;
+    color: white;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+#wishlist-message {
+    color: #aaa;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1200px) {
+
+    #wishlist-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    #wishlist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    #wishlist-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wishlist-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}

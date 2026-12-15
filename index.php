@@ -18,13 +18,14 @@
     <link rel="stylesheet" href="css/blog.css">
     <link rel="stylesheet" href="css/newsletter.css">
     <link rel="stylesheet" href="css/footer.css">
+   
 
     <!-- Google Fonts -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
+    <link rel="stylesheet" href="css/header.css">
 </head>
 
 <body>
@@ -196,6 +197,6 @@
     <script src="js/products.js"></script>
     <script src="js/newsletter.js"></script>
     <script src="js/footer.js"></script>
-
+    <script src="js/header.js"></script>
 </body>
 </html>

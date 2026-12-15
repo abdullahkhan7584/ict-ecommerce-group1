@@ -21,6 +21,7 @@ require_once __DIR__ . '/includes/product-data.php';
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/shop.css">
     <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/header.css">
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -242,7 +243,29 @@ require_once __DIR__ . '/includes/product-data.php';
                     <?php endforeach; ?>
 
                 </div>
+                <!-- No Products Found -->
 
+            <div class="shop-empty-state"
+                id="shop-empty-state"
+                hidden>
+
+                <i class="fas fa-magnifying-glass"></i>
+
+                <h2>No Products Found</h2>
+
+                <p>Try changing your search or selected filters.</p>
+
+                <button type="button" id="clear-empty-filters">
+                    CLEAR FILTERS
+                </button>
+
+            </div>
+
+<!-- Pagination -->
+
+<div class="shop-pagination"
+     id="shop-pagination">
+</div>
             </div>
 
         </section>
@@ -255,6 +278,7 @@ require_once __DIR__ . '/includes/product-data.php';
     <script src="js/products.js"></script>
     <script src="js/shop.js"></script>
     <script src="js/footer.js"></script>
+    <script src="js/header.js"></script>
 
 </body>
 

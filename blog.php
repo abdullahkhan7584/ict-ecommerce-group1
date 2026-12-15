@@ -21,6 +21,7 @@ $isBlogPage = true;
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/blog.css">
     <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/header.css">
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -66,6 +67,7 @@ $isBlogPage = true;
     <script src="js/main.js"></script>
     <script src="js/products.js"></script>
     <script src="js/footer.js"></script>
+    <script src="js/header.js"></script>
 
 </body>
 

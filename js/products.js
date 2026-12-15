@@ -320,3 +320,222 @@ wishlistButtons.forEach(function (button) {
 updateCartCount();
 
 updateWishlistButtons();
+
+
+// ==========================================
+// SHOP CART AND WISHLIST INTEGRATION
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cartButtons = document.querySelectorAll(".shop-add-cart");
+    const wishlistButtons = document.querySelectorAll(".shop-wishlist");
+
+    function readStorage(key) {
+
+        try {
+            const data = JSON.parse(localStorage.getItem(key) || "[]");
+            return Array.isArray(data) ? data : [];
+        } catch {
+            return [];
+        }
+
+    }
+
+    // Notification
+
+    function showShopMessage(message, error = false) {
+
+        let toast = document.getElementById("shop-toast");
+
+        if (!toast) {
+            toast = document.createElement("div");
+            toast.id = "shop-toast";
+            toast.setAttribute("role", "status");
+            document.body.appendChild(toast);
+        }
+
+        toast.textContent = message;
+        toast.classList.toggle("error", error);
+        toast.classList.add("visible");
+
+        clearTimeout(showShopMessage.timer);
+
+        showShopMessage.timer = setTimeout(function () {
+            toast.classList.remove("visible");
+        }, 3000);
+
+    }
+
+    // Update cart counter
+
+    function updateShopCartCount() {
+
+        const cart = readStorage("torquexCart");
+
+        const total = cart.reduce(function (sum, item) {
+            return sum + (Number(item.quantity) || 0);
+        }, 0);
+
+        const counter = document.getElementById("cart-count");
+
+        if (counter) {
+            counter.textContent = total;
+        }
+
+    }
+
+    // Add products to cart
+
+    cartButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const id = Number(button.dataset.id);
+            const stock = Number(button.dataset.stock);
+
+            if (!Number.isInteger(stock) || stock <= 0) {
+                showShopMessage("Product is unavailable.", true);
+                return;
+            }
+
+            const cart = readStorage("torquexCart");
+
+            const existing = cart.find(function (item) {
+                return Number(item.id) === id;
+            });
+
+            const currentQuantity = existing
+                ? Number(existing.quantity) || 0
+                : 0;
+
+            if (currentQuantity >= stock) {
+                showShopMessage("Maximum available stock reached.", true);
+                return;
+            }
+
+            if (existing) {
+
+                existing.quantity = currentQuantity + 1;
+
+            } else {
+
+                cart.push({
+                    id: id,
+                    name: button.dataset.name,
+                    price: Number(button.dataset.price),
+                    image: button.dataset.image,
+                    quantity: 1
+                });
+
+            }
+
+            try {
+
+                localStorage.setItem(
+                    "torquexCart",
+                    JSON.stringify(cart)
+                );
+
+                updateShopCartCount();
+
+                showShopMessage(
+                    button.dataset.name + " added to cart!"
+                );
+
+            } catch {
+
+                showShopMessage("Unable to save cart.", true);
+
+            }
+
+        });
+
+    });
+
+    // Update wishlist appearance
+
+    function updateShopWishlist() {
+
+        const wishlist = readStorage("torquexWishlist");
+
+        wishlistButtons.forEach(function (button) {
+
+            const id = Number(button.dataset.id);
+
+            const active = wishlist.some(function (item) {
+                return Number(item) === id;
+            });
+
+            button.classList.toggle("active", active);
+
+            button.setAttribute("aria-pressed", String(active));
+
+            button.querySelector("i").className = active
+                ? "fa-solid fa-heart"
+                : "fa-regular fa-heart";
+
+        });
+
+    }
+
+    // Add or remove wishlist products
+
+    wishlistButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const id = Number(button.dataset.id);
+
+            let wishlist = readStorage("torquexWishlist");
+
+            const exists = wishlist.some(function (item) {
+                return Number(item) === id;
+            });
+
+            if (exists) {
+
+                wishlist = wishlist.filter(function (item) {
+                    return Number(item) !== id;
+                });
+
+            } else {
+
+                wishlist.push(id);
+
+            }
+
+            try {
+
+                localStorage.setItem(
+                    "torquexWishlist",
+                    JSON.stringify(wishlist)
+                );
+
+                updateShopWishlist();
+
+                showShopMessage(
+                    exists
+                    ? "Removed from wishlist."
+                    : "Added to wishlist!"
+                );
+
+            } catch {
+
+                showShopMessage("Unable to save wishlist.", true);
+
+            }
+
+        });
+
+    });
+
+    updateShopCartCount();
+    updateShopWishlist();
+
+    window.addEventListener("storage", function () {
+        updateShopCartCount();
+        updateShopWishlist();
+    });
+
+});

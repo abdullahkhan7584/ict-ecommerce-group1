@@ -1,10 +1,20 @@
 
 <?php
+
+/** @var array $product */
+
 $discount = getProductDiscount($product);
+
 ?>
 
 <div class="shop-product-card"
-     data-id="<?= $product['id'] ?>">
+     data-id="<?= $product['id'] ?>"
+     data-name="<?= htmlspecialchars($product['name']) ?>"
+     data-category="<?= htmlspecialchars($product['category']) ?>"
+     data-brand="<?= htmlspecialchars($product['brand']) ?>"
+     data-price="<?= $product['price'] ?>"
+     data-rating="<?= $product['rating'] ?>"
+     data-stock="<?= $product['stock'] ?>">
 
     <div class="shop-product-image">
 
@@ -27,10 +37,12 @@ $discount = getProductDiscount($product);
         <?php endif; ?>
 
         <button type="button"
-                class="shop-wishlist"
-                aria-label="Add to wishlist">
+        class="shop-wishlist"
+        data-id="<?= $product['id'] ?>"
+        aria-label="Toggle wishlist"
+        aria-pressed="false">
 
-            <i class="far fa-heart"></i>
+         <i class="fa-regular fa-heart"></i>
 
         </button>
 
@@ -92,6 +104,7 @@ $discount = getProductDiscount($product);
             data-name="<?= htmlspecialchars($product['name']) ?>"
             data-price="<?= $product['price'] ?>"
             data-image="<?= htmlspecialchars($product['image']) ?>"
+            data-stock="<?= $product['stock'] ?>"
             <?= $product['stock'] <= 0 ? 'disabled' : '' ?>
         >
 

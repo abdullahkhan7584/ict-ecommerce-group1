@@ -1,0 +1,31 @@
+
+# TORQUEX SECURITY CONFIGURATION
+
+# Disable directory browsing
+Options -Indexes
+
+# Default homepage
+DirectoryIndex index.php
+
+# Protect sensitive files
+<FilesMatch "(?i)^(\.env.*|\.git.*|\.htaccess|\.htpasswd|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+# Protect database backups and log files
+<FilesMatch "(?i)\.(sql|log|bak|ini|conf)$">
+    Require all denied
+</FilesMatch>
+
+# Security headers
+<IfModule mod_headers.c>
+
+    Header always set X-Content-Type-Options "nosniff"
+
+    Header always set X-Frame-Options "DENY"
+
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+</IfModule>

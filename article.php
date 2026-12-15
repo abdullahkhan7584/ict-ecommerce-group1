@@ -48,6 +48,7 @@ if (!$id || !isset($articles[$id])) {
     <link rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/header.css">
 </head>
 
 <body>
@@ -181,7 +182,8 @@ if (!$id || !isset($articles[$id])) {
                 <?php include __DIR__ . '/includes/footer.php'; ?>
     <script src="js/main.js"></script>
     <script src="js/products.js"></script>
-                <script src="js/footer.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/header.js"></script>
 </body>
 
 </html>
