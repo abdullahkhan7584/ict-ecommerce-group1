@@ -1,0 +1,193 @@
+
+/* TORQUEX SECURITY DASHBOARD */
+
+body {
+    background: #0b0b0d;
+    color: #fff;
+}
+
+.security-main {
+    margin-left: 260px;
+    padding: 35px;
+    font-family: Arial, sans-serif;
+}
+
+.security-heading > span {
+    color: #e31b23;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.security-heading h1 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.security-heading h1 i {
+    color: #e31b23;
+}
+
+.security-heading p {
+    color: #aaa;
+    line-height: 1.6;
+}
+
+.security-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.security-card {
+    background: #19191d;
+    border: 1px solid #303035;
+    border-top: 3px solid #64748b;
+    padding: 25px;
+    border-radius: 6px;
+}
+
+.security-card i {
+    font-size: 26px;
+    color: #94a3b8;
+}
+
+.security-card h2 {
+    font-size: 36px;
+    margin: 18px 0 8px;
+}
+
+.security-card p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.security-card.successful {
+    border-top-color: #22c55e;
+}
+
+.security-card.successful i {
+    color: #22c55e;
+}
+
+.security-card.failed {
+    border-top-color: #f59e0b;
+}
+
+.security-card.failed i {
+    color: #f59e0b;
+}
+
+.security-card.blocked {
+    border-top-color: #e31b23;
+}
+
+.security-card.blocked i {
+    color: #e31b23;
+}
+
+.security-panel {
+    background: #19191d;
+    border: 1px solid #303035;
+    border-radius: 6px;
+    padding: 25px;
+}
+
+.security-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.security-refresh {
+    background: #e31b23;
+    color: #fff;
+    padding: 12px 18px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.security-refresh:hover {
+    background: #b8151b;
+}
+
+.security-table-wrapper {
+    overflow-x: auto;
+}
+
+.security-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.security-table th,
+.security-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #303035;
+    overflow-wrap: anywhere;
+}
+
+.security-table th {
+    background: #101013;
+    color: #aaa;
+    white-space: nowrap;
+}
+
+.security-table td {
+    color: #ddd;
+}
+
+.security-table tbody tr:hover {
+    background: #202025;
+}
+
+.severity {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.severity.info {
+    background: #14291e;
+    color: #70df9d;
+}
+
+.severity.warning {
+    background: #332714;
+    color: #fbbf24;
+}
+
+.severity.critical {
+    background: #351519;
+    color: #ff7777;
+}
+
+@media (max-width: 1200px) {
+    .security-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .security-main {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .security-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .security-panel {
+        padding: 15px;
+    }
+}

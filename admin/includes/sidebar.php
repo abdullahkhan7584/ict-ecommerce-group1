@@ -8,13 +8,12 @@ require_once __DIR__ . '/admin-auth.php';
 $currentPage = basename($_SERVER['PHP_SELF']);
 
 $adminLinks = [
-
     ['index.php', 'fa-gauge-high', 'Dashboard'],
     ['products.php', 'fa-boxes-stacked', 'Products'],
     ['orders.php', 'fa-cart-shopping', 'Orders'],
     ['customers.php', 'fa-users', 'Customers'],
-    ['subscribers.php', 'fa-envelope', 'Subscribers']
-
+    ['subscribers.php', 'fa-envelope', 'Subscribers'],
+    ['security.php', 'fa-shield-halved', 'Security Logs']
 ];
 
 ?>

@@ -1,8 +1,11 @@
 
+
 <?php
 
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/includes/login-protection.php';
+require_once __DIR__ . '/includes/security-logger.php';
 
 if (isLoggedIn()) {
     header('Location: account.php');
@@ -14,12 +17,24 @@ $email = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $email = strtolower(trim((string)($_POST['email'] ?? '')));
+    $emailInput = $_POST['email'] ?? '';
     $password = $_POST['password'] ?? '';
 
-    if (!verifyCsrf($_POST['csrf_token'] ?? '')) {
+    $email = is_string($emailInput)
+        ? strtolower(trim($emailInput))
+        : '';
+
+    $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+
+    $csrf = $_POST['csrf_token'] ?? '';
+
+    // Validate security token
+
+    if (!is_string($csrf) || !verifyCsrf($csrf)) {
 
         $error = 'Invalid session. Refresh the page.';
+
+    // Validate login credentials
 
     } elseif (
         !filter_var($email, FILTER_VALIDATE_EMAIL) ||
@@ -34,58 +49,113 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     } else {
 
-        $attempts = $_SESSION['login_attempts'] ?? 0;
-        $lastAttempt = $_SESSION['last_attempt'] ?? 0;
+        try {
 
-        if (time() - $lastAttempt >= 300) {
-            $attempts = 0;
-        }
+            // Remove expired login attempts
 
-        if ($attempts >= 5) {
+            cleanupLoginAttempts($pdo);
 
-            $error = 'Too many attempts. Try again in 5 minutes.';
+            // Check database-based login restrictions
 
-        } else {
+            if (isLoginBlocked($pdo, $email, $ip)) {
+                logSecurityEvent(
+                        $pdo,
+                        'LOGIN_BLOCKED',
+                        'Login blocked due to excessive failed attempts.',
+                        'Warning',
+                        null,
+                        $email
+                    );
 
-            $statement = $pdo->prepare("
-                SELECT id, first_name, last_name,
-                       email, password_hash, role
-                FROM users
-                WHERE email = ?
-            ");
-
-            $statement->execute([$email]);
-
-            $user = $statement->fetch();
-
-            if ($user &&
-                password_verify($password, $user['password_hash'])) {
-
-                session_regenerate_id(true);
-
-                $_SESSION['user_id'] = $user['id'];
-                $_SESSION['first_name'] = $user['first_name'];
-                $_SESSION['last_name'] = $user['last_name'];
-                $_SESSION['email'] = $user['email'];
-                $_SESSION['role'] = $user['role'];
-
-                unset(
-                    $_SESSION['login_attempts'],
-                    $_SESSION['last_attempt'],
-                    $_SESSION['auth_token']
-                );
-
-                header('Location: account.php');
-                exit;
+                $error = 'Too many failed login attempts. '
+                       . 'Please try again later.';
 
             } else {
 
-                $_SESSION['login_attempts'] = $attempts + 1;
-                $_SESSION['last_attempt'] = time();
+                // Retrieve user using prepared statement
 
-                $error = 'Invalid email or password.';
+                $statement = $pdo->prepare("
+                    SELECT id, first_name, last_name,
+                           email, password_hash, role
+                    FROM users
+                    WHERE email = ?
+                ");
+
+                $statement->execute([$email]);
+
+                $user = $statement->fetch();
+
+                // Verify password
+
+                if (
+                    $user &&
+                    password_verify(
+                        $password,
+                        $user['password_hash']
+                    )
+                ) {
+
+                    // Clear failed attempts
+
+                    clearFailedLogins($pdo, $email);
+                    logSecurityEvent(
+                        $pdo,
+                        'LOGIN_SUCCESS',
+                        'User authenticated successfully.',
+                        'Info',
+                        (int) $user['id'],
+                        $email
+                    );
+
+                    // Prevent session fixation
+
+                    session_regenerate_id(true);
+
+                    // Create authenticated session
+
+                    $_SESSION['user_id'] = $user['id'];
+                    $_SESSION['first_name'] = $user['first_name'];
+                    $_SESSION['last_name'] = $user['last_name'];
+                    $_SESSION['email'] = $user['email'];
+                    $_SESSION['role'] = $user['role'];
+
+                    // Remove previous security tokens
+
+                    unset(
+                        $_SESSION['login_attempts'],
+                        $_SESSION['last_attempt'],
+                        $_SESSION['auth_token']
+                    );
+
+                    header('Location: account.php');
+                    exit;
+
+                } else {
+
+                    // Store failed attempt in MySQL
+
+                    recordFailedLogin($pdo, $email, $ip);
+                                    logSecurityEvent(
+                    $pdo,
+                    'LOGIN_FAILED',
+                    'Invalid login credentials provided.',
+                    'Warning',
+                    null,
+                    $email
+                );
+
+                    $error = 'Invalid email or password.';
+
+                }
 
             }
+
+        } catch (PDOException $e) {
+
+            error_log($e->getMessage());
+
+            $error = 'Login is temporarily unavailable. '
+                   . 'Please try again later.';
 
         }
 
@@ -94,6 +164,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
