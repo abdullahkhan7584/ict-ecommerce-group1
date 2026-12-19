@@ -1,0 +1,263 @@
+.vp-page {
+    background: #0b0b0d;
+    color: #fff;
+    min-height: 100vh;
+}
+
+.vp-hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: radial-gradient(
+        ellipse at top,
+        #410d13,
+        #0b0b0d 75%
+    );
+    border-bottom: 1px solid #292929;
+}
+
+.vp-label {
+    color: #e31b23;
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.vp-hero h1 {
+    font-size: clamp(30px, 5vw, 55px);
+    margin: 15px 0;
+    font-weight: 800;
+}
+
+.vp-vehicle {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    background: #19191d;
+    border: 1px solid #e31b23;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.vp-vehicle i {
+    color: #e31b23;
+}
+
+.vp-change {
+    display: block;
+    color: #aaa;
+    margin-top: 20px;
+    text-decoration: none;
+}
+
+.vp-change:hover {
+    color: #e31b23;
+}
+
+.vp-results {
+    max-width: 1400px;
+    margin: auto;
+    padding: 50px 5%;
+}
+
+.vp-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.vp-heading h2 {
+    font-size: 30px;
+}
+
+.vp-heading span {
+    color: #aaa;
+}
+
+.vp-notice {
+    background: #19191d;
+    border-left: 4px solid #e31b23;
+    padding: 16px;
+    margin-bottom: 30px;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.vp-notice i {
+    color: #e31b23;
+    margin-right: 8px;
+}
+
+.vp-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.vp-card {
+    background: #19191d;
+    border: 1px solid #292929;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.vp-card:hover {
+    border-color: #e31b23;
+    transform: translateY(-5px);
+}
+
+.vp-image {
+    height: 230px;
+    position: relative;
+    background: #111;
+}
+
+.vp-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.vp-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #e31b23;
+    color: white;
+    padding: 7px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.vp-info {
+    padding: 20px;
+}
+
+.vp-brand {
+    color: #999;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.vp-info h3 {
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.vp-rating {
+    color: #ffb400;
+    margin-bottom: 12px;
+}
+
+.vp-price {
+    color: #e31b23;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.vp-stock {
+    color: #ccc;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.vp-button {
+    display: block;
+    background: #e31b23;
+    color: white;
+    text-align: center;
+    padding: 13px;
+    margin-top: 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+.vp-button:hover {
+    background: #b9141b;
+}
+
+.vp-browse {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.vp-browse a {
+    display: inline-block;
+    border: 1px solid #e31b23;
+    color: #fff;
+    padding: 15px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.vp-browse a:hover {
+    background: #e31b23;
+}
+
+@media (max-width: 1100px) {
+    .vp-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .vp-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .vp-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vp-vehicle {
+        font-size: 17px;
+    }
+
+    .vp-hero {
+        padding: 50px 15px;
+    }
+}
+.vp-add-cart {
+    width: 100%;
+    background: #e31b23;
+    color: #fff;
+    border: 1px solid #e31b23;
+    padding: 13px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.vp-add-cart:hover:not(:disabled) {
+    background: #b9141b;
+}
+
+.vp-add-cart:disabled {
+    background: #333;
+    border-color: #444;
+    color: #888;
+    cursor: not-allowed;
+}
+
+.vp-button {
+    background: transparent;
+    border: 1px solid #555;
+    margin-top: 10px;
+}
+
+.vp-button:hover {
+    background: #292929;
+    border-color: #e31b23;
+}

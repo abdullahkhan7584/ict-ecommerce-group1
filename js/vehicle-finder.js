@@ -184,66 +184,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Handle Find My Parts button
 
-    vehicleForm.addEventListener("submit", function (event) {
+    document.getElementById("vehicle-form").addEventListener("submit", function (event) {
+    event.preventDefault();
 
-        event.preventDefault();
+    const brand = document.getElementById("car-brand").value;
+    const model = document.getElementById("car-model").value;
+    const year = document.getElementById("car-year").value;
 
-        const brand = brandSelect.value;
-        const model = modelSelect.value;
-        const year = yearSelect.value;
+    const message = document.getElementById("finder-message");
 
+    if (!brand || !model || !year) {
+        message.textContent = "Please select all vehicle details.";
+        message.style.color = "#e31b23";
+        return;
+    }
 
-        // Validate selected vehicle
+    const vehicle = {
+        brand: brand,
+        model: model,
+        year: year
+    };
 
-        if (!brand || !model || !year) {
+    localStorage.setItem("torquexVehicle", JSON.stringify(vehicle));
 
-            finderMessage.style.color = "#e31b23";
+    const params = new URLSearchParams(vehicle);
 
-            finderMessage.textContent =
-                "Please select all vehicle details.";
-
-            return;
-
-        }
-
-
-        // Store selected vehicle
-
-        const selectedVehicle = {
-
-            brand: brand,
-            model: model,
-            year: year
-
-        };
-
-
-        try {
-
-            localStorage.setItem(
-                "torquexVehicle",
-                JSON.stringify(selectedVehicle)
-            );
-
-            finderMessage.style.color = "#28a745";
-
-            finderMessage.textContent =
-                "Vehicle saved successfully: " +
-                year + " " + brand + " " + model +
-                ". Product matching will be available soon.";
-
-        } catch (error) {
-
-            finderMessage.style.color = "#e31b23";
-
-            finderMessage.textContent =
-                "Unable to save vehicle. Browser storage unavailable.";
-
-            console.error(error);
-
-        }
-
-    });
+    window.location.href = "vehicle-parts.php?" + params.toString();
+});
 
 
     // Restore previously selected vehicle
