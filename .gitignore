@@ -12,3 +12,55 @@ Thumbs.db
 
 # Editor settings
 .vscode/
+
+# =====================================
+# TorqueX - Git Ignore Configuration
+# =====================================
+
+# Private credentials
+.env
+.env.*
+!.env.example
+db-config.php
+config/local.php
+config/secrets.php
+
+# Private database backups
+*full_backup*.sql
+*.sql.gz
+backups/
+private/
+torquex-data/
+
+# Security and application logs
+*.log
+logs/
+error_log
+
+# Private customer data
+subscribers.json
+orders.json
+customer-data/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+temp/
+tmp/
+
+# Dependencies
+node_modules/
+
+# Submission database files
+!database/torquex_schema.sql
+!database/torquex_seed_data.sql
